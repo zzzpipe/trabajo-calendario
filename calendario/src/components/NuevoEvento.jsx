@@ -1,0 +1,87 @@
+import { useState } from "react";
+
+function NuevoEvento ({ diaSeleccionado, onAccept, onCancel }) {
+  const [formData, setFormData] = useState({
+    titulo: "",
+    horaInicio: "",
+    horaFin: ""
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData({
+      ...formData,
+      [name]: value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const evento = {
+      dia: diaSeleccionado,
+      titulo: formData.titulo,
+      horaInicio: formData.horaInicio,
+      horaFin: formData.horaFin
+    };
+
+    onAccept(evento);
+  };
+
+  return (
+    <form className="crear-evento-form" onSubmit={handleSubmit}>
+      <h3>Crear evento</h3>
+
+      <p className="dia-seleccionado">
+       Día seleccionado: <strong>{diaSeleccionado}</strong>
+      </p>
+
+      <div className="form-group">
+        <label>Título</label>
+        <input
+          type="text"
+          name="titulo"
+          value={formData.titulo}
+          onChange={handleChange}
+          placeholder="Ej: Reunión"
+          required
+        />
+      </div>
+
+      <div className="form-group">
+        <label>Hora de inicio</label>
+        <input
+          type="time"
+          name="horaInicio"
+          value={formData.horaInicio}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <div className="form-group">
+        <label>Hora de fin</label>
+        <input
+          type="time"
+          name="horaFin"
+          value={formData.horaFin}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <div className="form-actions">
+        <button type="button" className="btn-cancelar" onClick={onCancel}>
+          Cancelar
+        </button>
+
+        <button type="submit" className="btn-aceptar">
+          Aceptar
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export default NuevoEvento;
