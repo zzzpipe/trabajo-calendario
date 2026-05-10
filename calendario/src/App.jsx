@@ -8,11 +8,14 @@ import Home from './Pages/Home.jsx';
 import Dia from './Pages/Dia.jsx';
 import Mes from './Pages/Mes.jsx';
 import Semana from './Pages/Semana.jsx';
+import DeleteEvent from  './components/BorrarEvento.jsx'
+
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
+
     <>
       <BrowserRouter>
         <Routes>
@@ -21,8 +24,12 @@ function App() {
           <Route path="/Mes" element={<Mes/>}/>
           <Route path="/Semana" element={<Semana/>}/>
         </Routes>
+        <DeleteEvent/>
       </BrowserRouter>
     </>
+
+
+
   )
 }
 
